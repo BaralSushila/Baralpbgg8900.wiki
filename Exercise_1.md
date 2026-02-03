@@ -1,4 +1,4 @@
-###See your location
+### See your location
     Pwd
 ### From home go to scratch directory
 cd /scratch/sb22201
