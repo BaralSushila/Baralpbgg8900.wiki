@@ -77,7 +77,8 @@ diamond blastp -q mgProteome.fasta -d zebrafish_diamonddb -o zebrafishdiamond_re
 
 # This will generate a zebrafishdiamond_result.txt file and it is our result.
 
-
+# RESULT DISCUSSION
+In this assignment, we did the analysis for same query file against zebrafish protein database using BLAST and DIAMOND. BLAST gave 11,611 total matches using code ```wc -l``` while DIAMOND gave 699 total alignments. In addition, the number of unique queries was determined using code ```cut -f1 result file.txt | sort -u | wc -l```. The total unique query protein was found to be 450 for BLAST and 121 for DIAMOND. The huge difference in BLAST and DIAMOND results could be due to the high sensitivity of BLAST program compared to DIAMOND. Although DIAMOND was not as sensitive as BLAST, but its speed was much faster that BLAST. 
 
 
 
