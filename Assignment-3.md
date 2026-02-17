@@ -30,15 +30,17 @@ module load FastQC/0.12.1-Java-11
 
 fastqc SRR7774156_2.fastq
 
+##  Run the nano script in your terminal 
+```sbatch fastqc_SRR7774156_2.sh```
 
 ## To check if the job is done or not 
 ```SRR7774156$ squeue -u sb22201```
-if its says R its running if ST its done
+if it says R its running if ST its done
 
 ## To check content  
-``ls```
+```ls```
  
-## If it shows SRR7774156_2_fastqc.html  SRR7774156_2_fastqc.zip   its done.
+## If it shows SRR7774156_2_fastqc.html  SRR7774156_2_fastqc.zip  work is done.
 
 ## To transfer the .html file to local computer
 ## Open another terminal 
@@ -46,4 +48,4 @@ if its says R its running if ST its done
  
 ```Cd PBGG8900```
 
-```Scp [sb22201@txfer.gacrc.uga.edu:/scratch/sb22201/Commandline_Lab/SRR7774156/SRR7774156_2_fastqc.html .```
+```Scp sb22201@txfer.gacrc.uga.edu:/scratch/sb22201/Commandline_Lab/SRR7774156/SRR7774156_2_fastqc.html .```
