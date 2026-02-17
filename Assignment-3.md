@@ -1,6 +1,6 @@
 ## Create a nano file with name fastqc_SRR7774156_2.sh
 ```nano fastqc_SRR7774156_2.sh```
-# Inside nano file write
+##  Inside nano file 
  
 #!/bin/bash
 
