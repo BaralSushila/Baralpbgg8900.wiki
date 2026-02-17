@@ -30,12 +30,12 @@ module load FastQC/0.12.1-Java-11
 
 fastqc SRR7774156_2.fastq
 
-##  Run the nano script in your terminal 
+## Run the nano script in your terminal 
 ```sbatch fastqc_SRR7774156_2.sh```
 
 ## To check if the job is done or not 
 ```SRR7774156$ squeue -u sb22201```
-if it says R its running if ST its done
+if it says R its running and if it says ST work is complete.
 
 ## To check content  
 ```ls```
