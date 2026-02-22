@@ -79,6 +79,15 @@ module load FastQC/0.12.1-Java-11
 #Run FastQC on read 2
 
 fastqc SRR29286022.fastq
+
+
 # Run this .sh file in terminal
 # It will generate .html and .zip file 
+# We specific Sra has single end so we did not do multi qc but for other two files we did multi qc by 
+```module load MIltiQC```
+
+```multiqc .```
+
+# This will generate multiqc_report.html and multiqc_data
+# Export the .html to your local computer
 
