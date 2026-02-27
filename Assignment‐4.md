@@ -8,14 +8,23 @@ SRX24803145
 # Make a download_script.sh script to submit the job for the SRA files download 
 #inside the download_script.sh
 #!/bin/bash
+
 #SBATCH --job-name=SRA_download
+
 #SBATCH --partition=batch
+
 #SBATCH --mail-type=END,FAIL
+
 #SBATCH --mail-user=sb22201@uga.edu
+
 #SBATCH --ntasks=1
+
 #SBATCH --mem=64gb
+
 #SBATCH --time=08:00:00
+
 #SBATCH --output=SRA_download.%j.out
+
 #SBATCH --error=SRA_download.%j.err
 
 #load SRA tool kit
