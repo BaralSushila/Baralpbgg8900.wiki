@@ -2,6 +2,6 @@
 ## Assignments
 - [Assignment 1](Assignment-1)
 - [Assignment 2](Assignment-2)
-- [Assignment 3](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-3)
+- [Assignment 3](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-3-(Fastqc))
 - [Assignment 4](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment%E2%80%904-(QC-of-rose))
 - [Assignment 5](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-%E2%80%905-Cherokkee-Rose-Jellyfish) 
