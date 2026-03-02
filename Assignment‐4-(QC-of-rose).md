@@ -40,14 +40,23 @@ prefetch --max-size u --option-file  class_rose_data.txt
 # For each SRA files we need to convert it to fastq 
 # submit a batch job for each SRA files creating a .sh files
 #!/bin/bash
+
 #SBATCH --job-name=SRA_FASTQC
+
 #SBATCH --partition=batch
+
 #SBATCH --mail-type=END,FAIL
+
 #SBATCH --mail-user=sb22201@uga.edu
+
 #SBATCH --ntasks=1
+
 #SBATCH --mem=64gb
+
 #SBATCH --time=08:00:00
+
 #SBATCH --output=SRA_FASTQC.%j.out
+
 #SBATCH --error=SRA_FASTQC.%j.err
 
 #load SRA tool kit
