@@ -83,14 +83,14 @@ Number of scaffolds > 50 KB:            7
 
     Minimum Scaffold length |Number of Scaffolds |Number of Contigs |Total Scaffold legth| Total Contig length |Scaffold Contig Coverage
 
-    All                     19              19       1,192,259       1,192,259   100.00%
+    All                    | 19                    |19               |1,192,259             |1,192,259            |100.00%
 
-    25 Kbp                     19              19       1,192,259       1,192,259   100.00%
+    25 Kbp                 |   19                   |19               |1,192,259             |1,192,259             |100.00%
 
-    50 Kbp                      7               7         736,014         736,014   100.00%
+    50 Kbp                  |    7                 |7                |736,014               |736,014               |100.00%
 
-    100 Kbp                      2               2         432,666         432,666   100.00%
+    100 Kbp                 |   2                  |2                |432,666               |432,666               |100.00%
 
-    250 Kbp                      1               1         299,379         299,379   100.00%
+    250 Kbp                 |     1                |1                |299,379              |299,379                |100.00%
 
 
