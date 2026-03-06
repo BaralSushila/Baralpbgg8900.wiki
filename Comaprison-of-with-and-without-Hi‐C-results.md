@@ -35,15 +35,15 @@ Minimum Scaffold length | Number of scaffolds |Number of Contigs| Total Scaffold
 
 
 
- All                    | 36           |   36      | 1,934,956     |  1,934,956   |100.00%
+    All                    | 36           |   36      | 1,934,956     |  1,934,956   |100.00%
 
- 25 Kbp                   |  36            |  36     |  1,934,956     |  1,934,956  | 100.00%
+    25 Kbp                   |  36            |  36     |  1,934,956     |  1,934,956  | 100.00%
 
- 50 Kbp                   |  11           |   11        | 963,231      |   963,231 |  100.00%
+    50 Kbp                   |  11           |   11        | 963,231      |   963,231 |  100.00%
 
-100 Kbp                  |    2             |  2        | 432,666       |  432,666  | 100.00%
+    100 Kbp                  |    2             |  2        | 432,666       |  432,666  | 100.00%
 
-250 Kbp                   |   1       |        1    |     299,379     |    299,379  | 100.00%
+    250 Kbp                   |   1       |        1    |     299,379     |    299,379  | 100.00%
 
 
 # With Hi-C 
@@ -81,20 +81,16 @@ Number of scaffolds > 50 KB:            7
 
 
 
-Minimum         Number          Number          Total           Total           Scaffold
-Scaffold        of              of              Scaffold        Contig          Contig
-Length          Scaffolds       Contigs         Length          Length          Coverage
---------        --------------  --------------  --------------  --------------  --------
+Minimum Scaffold length |Number of Scaffolds |Number of Contigs |Total Scaffold legth| Total Contig length |Scaffold Contig Coverage
 
     All                     19              19       1,192,259       1,192,259   100.00%
 
- 25 Kbp                     19              19       1,192,259       1,192,259   100.00%
+    25 Kbp                     19              19       1,192,259       1,192,259   100.00%
 
- 50 Kbp                      7               7         736,014         736,014   100.00%
+    50 Kbp                      7               7         736,014         736,014   100.00%
 
+    100 Kbp                      2               2         432,666         432,666   100.00%
 
-100 Kbp                      2               2         432,666         432,666   100.00%
-
-250 Kbp                      1               1         299,379         299,379   100.00%
+    250 Kbp                      1               1         299,379         299,379   100.00%
 
 
