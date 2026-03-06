@@ -1,7 +1,7 @@
 **[The total length decreased from 1.935Mb to 1.192Mb after adding the Hi-C data. The number of contigs decreased from 39 to 19. the N50 increased from 49.088kb to 63.808kb making genome assemble into longer continuous pieces. The N90 values remained very similar. All in all, the Hi-C data improved the genome continuity by reducing the number of contigs and increasing the N50 value. The total assembly length decreased, likely due to removal of duplicate sequences. This shows that HI-C helped connect the fragmented sequences into longer and more accurate genome scaffolds.]**
 
 
-****# Without Hi-C 
+**# Without Hi-C **
 
 A       C       G       T       N       IUPAC   Other   GC      GC_stdev
 
@@ -49,7 +49,7 @@ Number of scaffolds > 50 KB:            11
     **250 Kbp **                  |   1                  |        1        |     **299,379**        |    299,379            | 100.00%
 
 
-# With Hi-C 
+**# With Hi-C **
 
 A       C       G       T       N       IUPAC   Other   GC      GC_stdev
 
