@@ -3,9 +3,9 @@
 
 # Without Hi-C 
 
-A       C       G       T       N       IUPAC   Other   GC      GC_stdev
+A       |C      | G     |  T      | N       |IUPAC   |Other   |GC      |GC_stdev
 
-0.2999  0.1994  0.1987  0.3020  0.0000  0.0000  0.0000  0.3981  0.0331
+0.2999  |0.1994  |0.1987 | 0.3020  |0.0000 | 0.0000  | 0.0000  | 0.3981  |0.0331
 
 
 **Main genome scaffold total:             36**
@@ -51,9 +51,9 @@ Number of scaffolds > 50 KB:            11
 
 # With Hi-C 
 
-A       C       G       T       N       IUPAC   Other   GC      GC_stdev
+A      | C      | G      | T       |N       |IUPAC   |Other   |GC      |GC_stdev
 
-0.2966  0.2013  0.2021  0.2999  0.0000  0.0000  0.0000  0.4034  0.0374
+0.2966  |0.2013 | 0.2021 | 0.2999   |0.0000  |0.0000  |0.0000  |0.4034  |0.0374
 
 
 **Main genome scaffold total:             19**
