@@ -52,6 +52,8 @@ run the command
         -p ./restriction_sites/Hifiasm_output.bp.hap1.p_ctg_DpnII.chrom.sizes \
         -y ./restriction_sites/Hifiasm_output.bp.hap1.p_ctg_DpnII.txt```
 
+
+
 ## run it in terminal sbatch juicer.sh
 ## IT WILL GENERATE ALIGNED AND SPLITS DIRECTORY
 ## Output is in the /aligned folder with named aligned/inter.hic and aligned/merged_nodups.txt
