@@ -16,6 +16,7 @@ ln -s Path_to/Juicer/references/*fasta .
 
 ml 3D-DNA/201008-foss-2023a-Python-2.7.18
 
+
 run-asm-pipeline.sh Hifiasm_output.bp.p_ctg.fasta merged_nodups.txt
 
 ## Save the new assembly (FASTA Format) after the Juicebox correction and run 3D-DNA again for updated assemblies
@@ -72,6 +73,8 @@ plotsr --sr syri.out --genomes genome.txt -o ChBrave_chr9-vs-K2_chr9.png -H 8 -W
 
 
 
+
+<img width="2834" height="2156" alt="ChBrave_chr9-vs-K2_chr9" src="https://github.com/user-attachments/assets/b0d0811c-d220-457d-83e1-3a78244c1451" />
 
 
 
