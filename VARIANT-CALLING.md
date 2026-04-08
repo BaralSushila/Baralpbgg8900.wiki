@@ -162,6 +162,49 @@ bwa mem Tcacao_523_v2.Chrom.0.fa trimmed_R1.fastq trimmed_R2.fastq | samtools vi
 
 [ this step will match our DNA reads to reference genome and produce a BAM file for downstream analysis like variant calling]
 
+## Find out the percentage map (flagstat.sh)
+#!/bin/bash
+#SBATCH --job-name=flagstat
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=flagstat.%j.out
+#SBATCH --error=flagstat.%j.err
+
+module load SAMtools/1.21-GCC-13.3.0
+
+#calculate mapping stats
+samtools flagstat SRR7774157_sorted.bam
+
+[cat cat flagstat.<>.out and we see mapped percentage . for my work it was 54.07% mapped]
+
+## bam to .sam file
+#!/bin/bash
+#SBATCH --job-name=bam_sam
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=bam_sam.%j.out
+#SBATCH --error=bam_sam.%j.err
+
+module load SAMtools/1.21-GCC-13.3.0
+
+#convert bam to sam
+
+samtools view -h SRR7774157_sorted.bam > SRR7774157_sorted.sam
+
+
+
+
+
+
+
 
 
 
