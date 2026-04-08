@@ -7,3 +7,4 @@
 - [Assignment 5](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-%E2%80%905-Cherokkee-Rose-Jellyfish) 
 - [Assignment-6](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-6%E2%80%90-Hifiasm)
 - [Assignment-7](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-7%E2%80%90-Contigs-and-scaffolding)
+- [Variant-calling](https://github.com/BaralSushila/Baralpbgg8900/wiki/Varient-calling)
