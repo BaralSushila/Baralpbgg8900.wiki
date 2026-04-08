@@ -8,4 +8,4 @@
 - [Assignment-6](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-6%E2%80%90-Hifiasm)
 - [Assignment-7](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-7%E2%80%90-Contigs-and-scaffolding)
 - [Assignment-8](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-8)
-- [VARIANT_CALLING](https://github.com/BaralSushila/Baralpbgg8900/wiki/Varient-calling)
+- [VARIANT_CALLING](https://github.com/BaralSushila/Baralpbgg8900/wiki/VARIANT-CALLING)
