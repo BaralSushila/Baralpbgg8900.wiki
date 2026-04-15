@@ -294,7 +294,7 @@ gatk ApplyBQSR \
 
 #Step 19 
 Variant calling 
-nano variant_calling.sh
+nano step19variantcalling.sh
  #!/bin/bash
 #SBATCH --job-name=BRvariant_calling
 #SBATCH --partition=batch
