@@ -94,6 +94,63 @@ java -jar $EBROOTPICARD/picard.jar CollectAlignmentSummaryMetrics \
  INPUT=Final_SRR7774156_sorted_dup_reads.bam \
  OUTPUT=Final_SRR7774156_Alignment_metrics.txt
 
-sb22201@teach-sub1 05_GATK$ sbatch alignment.sh```
+sb22201@teach-sub1 05_GATK$ sbatch alignment.sh
+
+Step-13 
+nano variant_call.sh
+#!/bin/bash
+#SBATCH --job-name=variant_call
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=32gb
+#SBATCH --time=04:00:00
+#SBATCH --output=variant_call.%j.out
+#SBATCH --error=variant_call.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+ml SAMtools/1.21-GCC-13.3.0
+
+# Prepare Reference for GATK
+gatk CreateSequenceDictionary -R Tcacao_523_v2.Chrom.0.fa
+samtools faidx Tcacao_523_v2.Chrom.0.fa
+
+# Call variant for base callibaration
+gatk HaplotypeCaller \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -I Final_SRR7774156_sorted_dup_reads.bam \
+ -O Final_SRR7774156_Variant_raw.vcf
+
+
+Step 14
+nano extract_variants.sh
+#!/bin/bash
+#SBATCH --job-name=extract_variants
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=16gb
+#SBATCH --time=02:00:00
+#SBATCH --output=extract_variants.%j.out
+#SBATCH --error=extract_variants.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+gatk SelectVariants \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -V Final_SRR7774156_variant_raw.vcf \
+ -select-type SNP \
+ -O Final_SRR7774156_SNP_raw.vcf
+
+gatk SelectVariants \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -V Final_SRR7774156_variant_raw.vcf \
+ -select-type INDEL \
+ -O Final_SRR7774156_INDEL_raw.vcf
+```
 
 
