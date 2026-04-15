@@ -217,7 +217,7 @@ gatk VariantFiltration \
  --filter-name "FS_filter" --filter-expression "FS > 200.0" \
  --filter-name "SOR_filter" --filter-expression "SOR > 10.0"
 
-step 16 Remove filter variants
+# step 16 Remove filter variants
 nano RemoveFilterVariant.shn
 #!/bin/bash
 #SBATCH --job-name=remove_filtered
@@ -245,7 +245,7 @@ gatk SelectVariants \
  -V Final_SRR7774156_INDEL_filtered.vcf \
  -O Final_SRR7774156_BR_INDEL_filtered.vcf
 
-Step 17 Base recalibration 
+#Step 17 Base recalibration 
 nano recalibration.sh
 #!/bin/bash
 #SBATCH --job-name=recalibration
@@ -268,30 +268,31 @@ gatk BaseRecalibrator \
  --known-sites Final_SRR7774156_BR_INDEL_filtered.vcf \
  -O Final_SRR7774156_Recalibration_data.table
 
-# Step 18 apply base recalibration
+#Step 18 apply base recalibration
 nano apply_baserecalibration.sh
 #!/bin/bash
-#SBATCH --job-name=recalibration
+#SBATCH --job-name=applyBQSR
 #SBATCH --partition=batch
 #SBATCH --mail-type=END,FAIL
 #SBATCH --mail-user=sb22201@uga.edu
 #SBATCH --ntasks=1
 #SBATCH --mem=16gb
 #SBATCH --time=02:00:00
-#SBATCH --output=recalibration.%j.out
-#SBATCH --error=recalibration.%j.err
+#SBATCH --output=applyBQSR.%j.out
+#SBATCH --error=applyBQSR.%j.err
 
 module purge
 ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
 
-gatk BaseRecalibrator \
+gatk ApplyBQSR \
  -R Tcacao_523_v2.Chrom.0.fa \
  -I Final_SRR7774156_sorted_dup_reads.bam \
- --known-sites Final_SRR7774156_BR_SNP_filtered.vcf \
- --known-sites Final_SRR7774156_BR_INDEL_filtered.vcf \
- -O Final_SRR7774156_recalibration_data.table
+ --bqsr-recal-file Final_SRR7774156_Recalibration_data.table \
+ -O Final_SRR7774156_BR_reads.bam
 
-# Step 19 
+
+
+#Step 19 
 Variant calling 
 nano variant_calling.sh
  #!/bin/bash
