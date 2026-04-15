@@ -9,3 +9,4 @@
 - [Assignment-7](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-7%E2%80%90-Contigs-and-scaffolding)
 - [Assignment-8](https://github.com/BaralSushila/Baralpbgg8900/wiki/Assignment-8-%E2%80%90-3D%E2%80%90DNA-and-genome-assessment)
 - [VARIANT_CALLING](https://github.com/BaralSushila/Baralpbgg8900/wiki/VARIANT-CALLING)
+- [VARIANT_CALLING-2](https://github.com/BaralSushila/Baralpbgg8900/wiki/Variant-Calling-2)
