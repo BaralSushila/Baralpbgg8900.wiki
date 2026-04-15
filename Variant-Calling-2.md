@@ -151,6 +151,171 @@ gatk SelectVariants \
  -V Final_SRR7774156_variant_raw.vcf \
  -select-type INDEL \
  -O Final_SRR7774156_INDEL_raw.vcf
+
+Expected output is Final_SRR7774156_Variant_raw.vcf
+
+Step 14  nano SNPs_Indels
+ #!/bin/bash
+#SBATCH --job-name=SNPs_Indels
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=16gb
+#SBATCH --time=02:00:00
+#SBATCH --output=SNPs_Indels.%j.out
+#SBATCH --error=SNPs_Indels.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+gatk SelectVariants \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -V Final_SRR7774156_Variant_raw.vcf \
+ -select-type SNP \
+ -O Final_SRR7774156_SNP_raw.vcf
+
+gatk SelectVariants \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -V Final_SRR7774156_Variant_raw.vcf \
+ -select-type INDEL \
+ -O Final_SRR7774156_INDEL_raw.vcf
+Final_SRR7774156_SNP_raw.vcf and Final_SRR7774156_INDEL_raw.vcf generated.
+
+step 15 Filter SNPs and INdels
+nano filterSNPs_Indels
+#!/bin/bash
+#SBATCH --job-name=filterSNPs_Indels
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=16gb
+#SBATCH --time=02:00:00
+#SBATCH --output=filterSNPs_Indels.%j.out
+#SBATCH --error=filterSNPs_Indels.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+# Filter SNPs
+gatk VariantFiltration \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -V Final_SRR7774156_SNP_raw.vcf \
+ -O Final_SRR7774156_SNP_filtered.vcf \
+ --filter-name "QD_filter" --filter-expression "QD < 2.0" \
+ --filter-name "FS_filter" --filter-expression "FS > 60.0" \
+ --filter-name "MQ_filter" --filter-expression "MQ < 40.0" \
+ --filter-name "SOR_filter" --filter-expression "SOR > 4.0"
+
+# Filter INDELs
+gatk VariantFiltration \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -V Final_SRR7774156_INDEL_raw.vcf \
+ -O Final_SRR7774156_INDEL_filtered.vcf \
+ --filter-name "QD_filter" --filter-expression "QD < 2.0" \
+ --filter-name "FS_filter" --filter-expression "FS > 200.0" \
+ --filter-name "SOR_filter" --filter-expression "SOR > 10.0"
+
+step 16 Remove filter variants
+nano RemoveFilterVariant.shn
+#!/bin/bash
+#SBATCH --job-name=remove_filtered
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=8gb
+#SBATCH --time=01:00:00
+#SBATCH --output=remove_filtered.%j.out
+#SBATCH --error=remove_filtered.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+# Keep only PASS SNPs
+gatk SelectVariants \
+ --exclude-filtered \
+ -V Final_SRR7774156_SNP_filtered.vcf \
+ -O Final_SRR7774156_BR_SNP_filtered.vcf
+
+# Keep only PASS INDELs
+gatk SelectVariants \
+ --exclude-filtered \
+ -V Final_SRR7774156_INDEL_filtered.vcf \
+ -O Final_SRR7774156_BR_INDEL_filtered.vcf
+
+Step 17 Base recalibration 
+nano recalibration.sh
+#!/bin/bash
+#SBATCH --job-name=recalibration
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=16gb
+#SBATCH --time=02:00:00
+#SBATCH --output=recalibration.%j.out
+#SBATCH --error=recalibration.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+gatk BaseRecalibrator \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -I Final_SRR7774156_sorted_dup_reads.bam \
+ --known-sites Final_SRR7774156_BR_SNP_filtered.vcf \
+ --known-sites Final_SRR7774156_BR_INDEL_filtered.vcf \
+ -O Final_SRR7774156_Recalibration_data.table
+
+# Step 18 apply base recalibration
+nano apply_baserecalibration.sh
+#!/bin/bash
+#SBATCH --job-name=recalibration
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=16gb
+#SBATCH --time=02:00:00
+#SBATCH --output=recalibration.%j.out
+#SBATCH --error=recalibration.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+gatk BaseRecalibrator \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -I Final_SRR7774156_sorted_dup_reads.bam \
+ --known-sites Final_SRR7774156_BR_SNP_filtered.vcf \
+ --known-sites Final_SRR7774156_BR_INDEL_filtered.vcf \
+ -O Final_SRR7774156_recalibration_data.table
+
+# Step 19 
+Variant calling 
+nano variant_calling.sh
+ #!/bin/bash
+#SBATCH --job-name=BRvariant_calling
+#SBATCH --partition=batch
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=sb22201@uga.edu
+#SBATCH --ntasks=1
+#SBATCH --mem=64gb
+#SBATCH --time=08:00:00
+#SBATCH --output=BRvariant_calling.%j.out
+#SBATCH --error=BRvariant_calling.%j.err
+
+module purge
+ml GATK/4.6.0.0-GCCcore-13.2.0-Java-17
+
+gatk HaplotypeCaller \
+ -R Tcacao_523_v2.Chrom.0.fa \
+ -I Final_SRR7774156_BR_reads.bam \
+ -O Final_SRR7774156_BR_Variant_raw.g.vcf \
+ -ERC GVCF
+
+
+
 ```
 
 
